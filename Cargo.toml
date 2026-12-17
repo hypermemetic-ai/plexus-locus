@@ -1,5 +1,4 @@
 [workspace]
-members = ["desktop"]
 resolver = "3"
 
 [package]
@@ -30,7 +29,7 @@ macos = ["plexus-desktop/macos"]
 windows = ["plexus-desktop/windows"]
 
 [dependencies]
-plexus-dispatch = { path = "../../agent-terminal" }
+plexus-dispatch = { path = "../plexus-dispatch" }
 tokio-tungstenite = { version="0.30", features=["rustls-tls-webpki-roots"] }
 hex = "0.4"
 aes-gcm = "0.10"
@@ -44,32 +43,32 @@ getrandom = "0.4"
 hkdf = "0.12"
 hpke-rs = { version = "0.7", features = ["rustcrypto"] }
 zeroize = "1"
-plexus-desktop = { path = "desktop", default-features = false }
+plexus-desktop = { path = "../plexus-desktop", default-features = false }
 
-plexus-rpc = { path = "../../plexus", features = ["tls"] }
+plexus-rpc = { path = "../plexus", features = ["tls"] }
 # The sealed channel (LTRANSPORT-11): the group, its cursor, the queue and the
 # serving role. Until LTRANSPORT-14 these are paths, and the endpoint is the
 # one plexus-mls is built on, so the graph holds one.
-plexus-mls = { path = "../../plexus/mls" }
-plexus-permissions = { path = "../../plexus/permissions" }
-plexus-mls-endpoint = { path = "../../plexus-transport/crates/plexus-transport-mls/endpoint" }
-plexus-transport-mls = { path = "../../plexus-transport/crates/plexus-transport-mls" }
+plexus-mls = { path = "../plexus/mls" }
+plexus-permissions = { path = "../plexus/permissions" }
+plexus-mls-endpoint = { path = "../plexus-transport/crates/plexus-transport-mls/endpoint" }
+plexus-transport-mls = { path = "../plexus-transport/crates/plexus-transport-mls" }
 # A passkey's registration and assertions over a challenge that names its
 # purpose (PASSKEY-2): the machine's verifier.
-plexus-credentials = { path = "../../plexus-credentials", default-features = false, features = ["passkey"] }
+plexus-credentials = { path = "../plexus-credentials", default-features = false, features = ["passkey"] }
 
 rusqlite = { version = "0.43", features = ["bundled", "fallible_uint"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 sha2 = "0.10"
-plexus-relay = { path = "..", default-features = false }
+plexus-relay = { path = "../plexus-relay", default-features = false }
 tempfile = "3"
 tokio = { version = "1", features = ["io-util", "macros", "net", "process", "rt", "signal", "sync", "time"] }
 url = "2"
-plexus-transport-webrtc = { path = "../../plexus/webrtc" }
+plexus-transport-webrtc = { path = "../plexus/webrtc" }
 
 [dev-dependencies]
-plexus-relay = { path = "..", features = ["server"] }
+plexus-relay = { path = "../plexus-relay", features = ["server"] }
 hmac = "0.12"
 sha1 = "0.10"
 webrtc = "0.17.4"

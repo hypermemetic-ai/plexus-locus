@@ -38,9 +38,9 @@ fn service_bin() -> &'static Path {
         if let Some(bin) = std::env::var_os("SIMPLE_RELAY_BIN") {
             return bin.into();
         }
-        let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../plexus-relay");
         let status = std::process::Command::new(env!("CARGO"))
-            .current_dir(root)
+            .current_dir(&root)
             .args([
                 "build",
                 "--locked",
